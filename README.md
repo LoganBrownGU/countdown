@@ -1,4 +1,4 @@
-A very simple countdown timer. Notifies when finished. 
+A very simple countdown timer. Notifies when finished. Requires `sox` and `libsox-fmt-mp3`. 
 
 # Installing
 ```bash

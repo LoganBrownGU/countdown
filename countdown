@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
 
 
-start="$(( $(date '+%s') + $2 + $(( 60 * $1 ))))"
+start="$(( $(date '+%s') + ($2-1) + $(( 60 * $1 ))))"
 while [ $start -ge $(date +%s) ]; do
 	time="$(( $start - $(date +%s) ))"
 	printf '%s\r' "$(date -u -d "@$time" +%H:%M:%S)"
 	sleep 1
 done
 
-notify-send -a "Timer" --urgency=critical "Timer DONE" "$1m $2s timer has expired."
+notify-send -a "Timer" --urgency=critical "Timer done" "$1m $2s timer has expired."
+
+if [ -f ./notif.mp3 ] ; then 
+	play ./notif.mp3 2> /dev/null
+else 
+	play /etc/countdown/notif.mp3 2> /dev/null
+fi
 
 
 # Source - https://superuser.com/a/611582
