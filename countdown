@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+
+start="$(( $(date '+%s') + $2 + $(( 60 * $1 ))))"
+while [ $start -ge $(date +%s) ]; do
+	time="$(( $start - $(date +%s) ))"
+	printf '%s\r' "$(date -u -d "@$time" +%H:%M:%S)"
+	sleep 1
+done
+
+notify-send -a "Timer" --urgency=critical "Timer DONE" "$1m $2s timer has expired."
+
+
+# Source - https://superuser.com/a/611582
+# Posted by terdon, modified by community. See post 'Timeline' for change history
+# Retrieved 2026-05-11, License - CC BY-SA 4.0
+
+
